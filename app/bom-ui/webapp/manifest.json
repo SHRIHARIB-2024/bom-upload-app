@@ -1,0 +1,26 @@
+{
+  "sap.app": {
+    "id": "bomui",
+    "type": "application"
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "bomui.view.App",
+      "type": "XML"
+    },
+    "dependencies": {
+      "libs": {
+        "sap.m": {},
+        "sap.ui.unified": {}
+      }
+    },
+    "models": {
+      "": {
+        "type": "sap.ui.model.odata.v4.ODataModel",
+        "settings": {
+          "serviceUrl": "/odata/v4/bom/"
+        }
+      }
+    }
+  }
+}

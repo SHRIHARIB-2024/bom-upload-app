@@ -1,0 +1,121 @@
+<mvc:View
+  controllerName="bomui.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:unified="sap.ui.unified">
+
+  <VBox class="sapUiSmallMargin">
+
+    <!-- ===================== -->
+    <!-- 🔷 BOM UPLOAD SECTION -->
+    <!-- ===================== -->
+
+    <Title text="BOM Item Upload" level="H2"/>
+
+    <VBox class="sapUiMediumMarginTop">
+
+      <Label text="Material"/>
+      <Input id="materialInput" value="3000000301"/>
+
+      <Label text="Plant"/>
+      <Input id="plantInput" value="1000"/>
+
+      <Label text="BOM Usage"/>
+      <Input id="usageInput" value="1"/>
+
+      <Label text="Alternative BOM"/>
+      <Input id="altBomInput" value="01"/>
+
+      <Label text="CSV File"/>
+
+      <HBox>
+        <unified:FileUploader
+          id="fileUploader"
+          width="400px"
+          placeholder="Choose CSV file"
+          change="onFileChange"/>
+
+        <Button icon="sap-icon://decline" press="onClearFile"/>
+      </HBox>
+
+      <Button
+        text="Upload BOM Items"
+        type="Emphasized"
+        press="onUpload"
+        class="sapUiSmallMarginTop"/>
+
+    </VBox>
+
+    <!-- SUCCESS MESSAGE -->
+    <MessageStrip
+      id="messageStrip"
+      text=""
+      type="Success"
+      visible="false"
+      class="sapUiSmallMarginTop"/>
+
+    <!-- ===================== -->
+    <!-- 🔷 UPLOAD LOG TABLE -->
+    <!-- ===================== -->
+
+    <Title text="Upload Log Items" level="H3" class="sapUiMediumMarginTop"/>
+
+    <Table id="logTable" items="{logModel>/}">
+      <columns>
+        <Column><Text text="Item No"/></Column>
+        <Column><Text text="Component"/></Column>
+        <Column><Text text="Quantity"/></Column>
+        <Column><Text text="UoM"/></Column>
+        <Column><Text text="Status"/></Column>
+        <Column><Text text="Message"/></Column>
+      </columns>
+
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{logModel>itemNo}"/>
+            <Text text="{logModel>component}"/>
+            <Text text="{logModel>quantity}"/>
+            <Text text="{logModel>uom}"/>
+            <Text text="{logModel>status}"/>
+            <Text text="{logModel>message}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+
+    <!-- ===================== -->
+    <!-- 🔷 COMPONENT VIEWER -->
+    <!-- ===================== -->
+
+    <Title text="Components for Material" level="H3" class="sapUiMediumMarginTop"/>
+
+    <HBox>
+      <Input id="filterMaterialInput" placeholder="Enter Material"/>
+      <Button text="Load Components" press="onLoadComponents" class="sapUiSmallMarginBegin"/>
+    </HBox>
+
+    <Text id="countText" text="Total: 0" class="sapUiSmallMarginTop"/>
+
+    <Table id="componentsTable" items="{componentsModel>/}">
+      <columns>
+        <Column><Text text="Component"/></Column>
+        <Column><Text text="Quantity"/></Column>
+        <Column><Text text="UoM"/></Column>
+        <Column><Text text="Date"/></Column>
+      </columns>
+
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{componentsModel>component}"/>
+            <Text text="{componentsModel>quantity}"/>
+            <Text text="{componentsModel>uom}"/>
+            <Text text="{componentsModel>createdAt}"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+
+  </VBox>
+</mvc:View>
